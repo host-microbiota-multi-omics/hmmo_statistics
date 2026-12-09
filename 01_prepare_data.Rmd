@@ -3,6 +3,7 @@
 ```{r prepare_data_libraries, warning=FALSE, comments="", message=FALSE}
 library(tidyverse)
 library(phyloseq)
+library(ape)
 ```
 
 ## Genome metadata
@@ -103,7 +104,7 @@ save(
 
 # Exercise: 
 
-Change `min_coverage` to 0.05 and to 0.9. How many non-zero cells are there in each case?
+Change `min_coverage` to 0.05 and to 0.9. How many non-zero cells are there in each table?
 
 ```{r}
 
