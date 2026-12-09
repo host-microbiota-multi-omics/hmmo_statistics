@@ -101,4 +101,13 @@ save(
   file = "resources/metagenomics.Rdata")
 ```
 
+# Exercise: 
+
+Change `min_coverage` to 0.05 and to 0.9. How many non-zero cells are there in each case?
+
+```{r}
+
+
+```
+
 
