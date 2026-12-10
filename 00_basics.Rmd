@@ -1,7 +1,7 @@
 ---
 title: "R basics for the data preparation script"
 author: "HMMO statistics"
-output: pdf_document
+output: html_document
 ---
 
 # Introduction

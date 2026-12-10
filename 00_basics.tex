@@ -1,0 +1,1459 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\documentclass[
+]{article}
+\usepackage{xcolor}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{color}
+\usepackage{fancyvrb}
+\newcommand{\VerbBar}{|}
+\newcommand{\VERB}{\Verb[commandchars=\\\{\}]}
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\}}
+% Add ',fontsize=\small' for more characters per line
+\usepackage{framed}
+\definecolor{shadecolor}{RGB}{248,248,248}
+\newenvironment{Shaded}{\begin{snugshade}}{\end{snugshade}}
+\newcommand{\AlertTok}[1]{\textcolor[rgb]{0.94,0.16,0.16}{#1}}
+\newcommand{\AnnotationTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\AttributeTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{#1}}
+\newcommand{\BaseNTok}[1]{\textcolor[rgb]{0.00,0.00,0.81}{#1}}
+\newcommand{\BuiltInTok}[1]{#1}
+\newcommand{\CharTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\CommentTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textit{#1}}}
+\newcommand{\CommentVarTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\ConstantTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{#1}}
+\newcommand{\ControlFlowTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{\textbf{#1}}}
+\newcommand{\DataTypeTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{#1}}
+\newcommand{\DecValTok}[1]{\textcolor[rgb]{0.00,0.00,0.81}{#1}}
+\newcommand{\DocumentationTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\ErrorTok}[1]{\textcolor[rgb]{0.64,0.00,0.00}{\textbf{#1}}}
+\newcommand{\ExtensionTok}[1]{#1}
+\newcommand{\FloatTok}[1]{\textcolor[rgb]{0.00,0.00,0.81}{#1}}
+\newcommand{\FunctionTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{\textbf{#1}}}
+\newcommand{\ImportTok}[1]{#1}
+\newcommand{\InformationTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\KeywordTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{\textbf{#1}}}
+\newcommand{\NormalTok}[1]{#1}
+\newcommand{\OperatorTok}[1]{\textcolor[rgb]{0.81,0.36,0.00}{\textbf{#1}}}
+\newcommand{\OtherTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{#1}}
+\newcommand{\PreprocessorTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textit{#1}}}
+\newcommand{\RegionMarkerTok}[1]{#1}
+\newcommand{\SpecialCharTok}[1]{\textcolor[rgb]{0.81,0.36,0.00}{\textbf{#1}}}
+\newcommand{\SpecialStringTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\StringTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\VariableTok}[1]{\textcolor[rgb]{0.00,0.00,0.00}{#1}}
+\newcommand{\VerbatimStringTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\WarningTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\usepackage{longtable,booktabs,array}
+\newcounter{none} % for unnumbered tables
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\usepackage{graphicx}
+\makeatletter
+\newsavebox\pandoc@box
+\newcommand*\pandocbounded[1]{% scales image to fit in text height/width
+  \sbox\pandoc@box{#1}%
+  \Gscale@div\@tempa{\textheight}{\dimexpr\ht\pandoc@box+\dp\pandoc@box\relax}%
+  \Gscale@div\@tempb{\linewidth}{\wd\pandoc@box}%
+  \ifdim\@tempb\p@<\@tempa\p@\let\@tempa\@tempb\fi% select the smaller of both
+  \ifdim\@tempa\p@<\p@\scalebox{\@tempa}{\usebox\pandoc@box}%
+  \else\usebox{\pandoc@box}%
+  \fi%
+}
+% Set default figure placement to htbp
+\def\fps@figure{htbp}
+\makeatother
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+% fallback for those not using the hyperref driver hyperxmp:
+\makeatletter
+\@ifundefined{xmpquote}{\newcommand{\xmpquote}[1]{#1}}{}
+\makeatother
+\hypersetup{
+  pdftitle={R basics for the data preparation script},
+  pdfauthor={HMMO statistics},
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\title{R basics for the data preparation script}
+\author{HMMO statistics}
+\date{}
+
+\begin{document}
+\maketitle
+
+\section{Introduction}\label{introduction}
+
+\begin{itemize}
+\tightlist
+\item
+  Run each chunk with the green arrow (or
+  \texttt{Ctrl/Cmd\ +\ Shift\ +\ Enter}).
+\item
+  Look at the output below the chunk and compare it with the code.
+\item
+  Change a number or a name and run it again. Breaking things is the
+  best way to learn.
+\end{itemize}
+
+\textbf{Packages}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{library}\NormalTok{(tidyverse)}
+\FunctionTok{library}\NormalTok{(phyloseq)}
+\FunctionTok{library}\NormalTok{(ape)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{quote}
+If a package is missing, install it once with
+\texttt{install.packages("tidyverse")} and
+\texttt{install.packages("phyloseq")}.
+\end{quote}
+
+\textbf{Built-in functions, no additional packages are needed for
+these:}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{getwd}\NormalTok{() }\CommentTok{\# Get current working directory}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## [1] "/Users/jtk712/Documents/Projects/Github/hmmo_statistics"
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{list.files}\NormalTok{() }\CommentTok{\# List files and folders}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## [1] "00_basics.Rmd"                "01_prepare_data.Rmd"         
+## [3] "02_mag_catalogue.Rmd"         "03_community_composition.Rmd"
+## [5] "04_diversity.Rmd"             "05_functional_analysis.Rmd"  
+## [7] "hmmo_statistics.Rproj"        "README.md"                   
+## [9] "resources"
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{dir.create}\NormalTok{(}\StringTok{"my\_folder"}\NormalTok{) }\CommentTok{\# Create a folder}
+\FunctionTok{file.remove}\NormalTok{(}\StringTok{"my\_folder"}\NormalTok{) }\CommentTok{\# Delete a folder}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## [1] TRUE
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{file.rename}\NormalTok{(}\StringTok{"old"}\NormalTok{, }\StringTok{"new"}\NormalTok{)   }\CommentTok{\# Rename a folder}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## Warning in file.rename("old", "new"): cannot rename file 'old' to 'new', reason
+## 'No such file or directory'
+\end{verbatim}
+
+\begin{verbatim}
+## [1] FALSE
+\end{verbatim}
+
+\section{1. R as a calculator and
+objects}\label{r-as-a-calculator-and-objects}
+
+R can do arithmetic. The result is printed below the chunk.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\DecValTok{2} \SpecialCharTok{+} \DecValTok{3}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## [1] 5
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\DecValTok{10} \SpecialCharTok{/} \DecValTok{4}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## [1] 2.5
+\end{verbatim}
+
+An \textbf{object} stores a value under a name. We create it with the
+arrow \texttt{\textless{}-} (read it as ``gets''). Names are case
+sensitive.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{min\_coverage }\OtherTok{\textless{}{-}} \FloatTok{0.3}
+\NormalTok{readlength }\OtherTok{\textless{}{-}} \DecValTok{150}
+
+\NormalTok{min\_coverage}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## [1] 0.3
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{readlength }\SpecialCharTok{*} \DecValTok{2}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## [1] 300
+\end{verbatim}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\section{2. Vectors: several values in one
+object}\label{vectors-several-values-in-one-object}
+
+A \textbf{vector} is a list of values of the same type. We create one
+with \texttt{c()} (combine).
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{genome\_length }\OtherTok{\textless{}{-}} \FunctionTok{c}\NormalTok{(}\DecValTok{2000000}\NormalTok{, }\DecValTok{3500000}\NormalTok{, }\DecValTok{1500000}\NormalTok{, }\DecValTok{4000000}\NormalTok{)}
+\NormalTok{genome\_names  }\OtherTok{\textless{}{-}} \FunctionTok{c}\NormalTok{(}\StringTok{"g1"}\NormalTok{, }\StringTok{"g2"}\NormalTok{, }\StringTok{"g3"}\NormalTok{, }\StringTok{"g4"}\NormalTok{)}
+
+\NormalTok{genome\_length}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## [1] 2000000 3500000 1500000 4000000
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{genome\_names}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## [1] "g1" "g2" "g3" "g4"
+\end{verbatim}
+
+Operations on a vector are applied to \textbf{every element} at once.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{genome\_length }\SpecialCharTok{/} \DecValTok{150}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## [1] 13333.33 23333.33 10000.00 26666.67
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{genome\_length }\SpecialCharTok{/} \DecValTok{1000000}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## [1] 2.0 3.5 1.5 4.0
+\end{verbatim}
+
+Useful things to do with a vector:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{length}\NormalTok{(genome\_length)    }\CommentTok{\# how many elements}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## [1] 4
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{sum}\NormalTok{(genome\_length)       }\CommentTok{\# total}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## [1] 1.1e+07
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{genome\_length[}\DecValTok{2}\NormalTok{]         }\CommentTok{\# the second element}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## [1] 3500000
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{genome\_length }\SpecialCharTok{\textgreater{}} \DecValTok{2500000}  \CommentTok{\# TRUE/FALSE for each element}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## [1] FALSE  TRUE FALSE  TRUE
+\end{verbatim}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\section{3. Data frames and tibbles:
+tables}\label{data-frames-and-tibbles-tables}
+
+A table with rows and columns is a \textbf{data frame}. The tidyverse
+version is called a \textbf{tibble}. Each column is a vector.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{genome\_info }\OtherTok{\textless{}{-}} \FunctionTok{tibble}\NormalTok{(}
+  \AttributeTok{genome        =} \FunctionTok{c}\NormalTok{(}\StringTok{"g1.fa"}\NormalTok{, }\StringTok{"g2.fa"}\NormalTok{, }\StringTok{"g3.fa"}\NormalTok{, }\StringTok{"g4.fa"}\NormalTok{),}
+  \AttributeTok{length        =} \FunctionTok{c}\NormalTok{(}\DecValTok{2000000}\NormalTok{, }\DecValTok{3500000}\NormalTok{, }\DecValTok{1500000}\NormalTok{, }\DecValTok{4000000}\NormalTok{),}
+  \AttributeTok{completeness  =} \FunctionTok{c}\NormalTok{(}\DecValTok{95}\NormalTok{, }\DecValTok{88}\NormalTok{, }\DecValTok{99}\NormalTok{, }\DecValTok{72}\NormalTok{),}
+  \AttributeTok{N50           =} \FunctionTok{c}\NormalTok{(}\DecValTok{30000}\NormalTok{, }\DecValTok{12000}\NormalTok{, }\DecValTok{45000}\NormalTok{, }\DecValTok{8000}\NormalTok{)}
+\NormalTok{)}
+
+\NormalTok{genome\_info}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## # A tibble: 4 x 4
+##   genome  length completeness   N50
+##   <chr>    <dbl>        <dbl> <dbl>
+## 1 g1.fa  2000000           95 30000
+## 2 g2.fa  3500000           88 12000
+## 3 g3.fa  1500000           99 45000
+## 4 g4.fa  4000000           72  8000
+\end{verbatim}
+
+Other quick ways to look at a table:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{dim}\NormalTok{(genome\_info)     }\CommentTok{\# rows, columns}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## [1] 4 4
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{nrow}\NormalTok{(genome\_info)    }\CommentTok{\# number of rows}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## [1] 4
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{ncol}\NormalTok{(genome\_info)    }\CommentTok{\# number of columns}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## [1] 4
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{names}\NormalTok{(genome\_info)   }\CommentTok{\# column names}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## [1] "genome"       "length"       "completeness" "N50"
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{glimpse}\NormalTok{(genome\_info) }\CommentTok{\# compact overview}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## Rows: 4
+## Columns: 4
+## $ genome       <chr> "g1.fa", "g2.fa", "g3.fa", "g4.fa"
+## $ length       <dbl> 2000000, 3500000, 1500000, 4000000
+## $ completeness <dbl> 95, 88, 99, 72
+## $ N50          <dbl> 30000, 12000, 45000, 8000
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{rownames}\NormalTok{(genome\_info) }\CommentTok{\# name of the rows}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## [1] "1" "2" "3" "4"
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{colnames}\NormalTok{(genome\_info) }\CommentTok{\# name of the columns}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## [1] "genome"       "length"       "completeness" "N50"
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{genome\_info}\SpecialCharTok{$}\NormalTok{genome    }\CommentTok{\# get one column}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## [1] "g1.fa" "g2.fa" "g3.fa" "g4.fa"
+\end{verbatim}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\section{4. Reading files}\label{reading-files}
+
+In the script, the data come from files. The most common functions are:
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}ll@{}}
+\toprule\noalign{}
+Function & File type \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\texttt{read\_csv()} & comma-separated (\texttt{.csv}) \\
+\texttt{read\_tsv()} & tab-separated (\texttt{.tsv}) \\
+\texttt{read\_tree()} & phylogenetic tree (from the \texttt{ape}
+package) \\
+\end{longtable}
+}
+
+Example (don't run it, we don't have this file here):
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{sample\_metadata }\OtherTok{\textless{}{-}} \FunctionTok{read\_csv}\NormalTok{(}\StringTok{"metadata.csv"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+The text inside the quotes is the \textbf{path} to the file, relative to
+the folder where your \texttt{.Rmd} file is. If R says ``file not
+found'', the path is wrong.
+
+For this tutorial we create the same kind of table from text, so we
+don't need any files:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{sample\_metadata }\OtherTok{\textless{}{-}} \FunctionTok{read\_csv}\NormalTok{(}\FunctionTok{I}\NormalTok{(}
+\StringTok{"sample,species,site}
+\StringTok{S1,crow,Denmark}
+\StringTok{S2,magpie,Denmark}
+\StringTok{S3,crow,Spain"}\NormalTok{),}
+  \AttributeTok{show\_col\_types =} \ConstantTok{FALSE}\NormalTok{)}
+
+\NormalTok{sample\_metadata}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## # A tibble: 3 x 3
+##   sample species site   
+##   <chr>  <chr>   <chr>  
+## 1 S1     crow    Denmark
+## 2 S2     magpie  Denmark
+## 3 S3     crow    Spain
+\end{verbatim}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\section{\texorpdfstring{5. The pipe \texttt{\%\textgreater{}\%}: chain
+operations}{5. The pipe \%\textgreater\%: chain operations}}\label{the-pipe-chain-operations}
+
+The pipe \texttt{\%\textgreater{}\%} takes the result on its left and
+passes it as the first argument of the function on its right. Read it as
+``\textbf{and then}''.
+
+Without the pipe:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{x }\OtherTok{\textless{}{-}} \FunctionTok{select}\NormalTok{(genome\_info, genome, length)}
+\NormalTok{x }\OtherTok{\textless{}{-}} \FunctionTok{arrange}\NormalTok{(x, }\FunctionTok{desc}\NormalTok{(length))}
+\NormalTok{x}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## # A tibble: 4 x 2
+##   genome  length
+##   <chr>    <dbl>
+## 1 g4.fa  4000000
+## 2 g2.fa  3500000
+## 3 g1.fa  2000000
+## 4 g3.fa  1500000
+\end{verbatim}
+
+With the pipe, the same thing reads like a recipe:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{genome\_info }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{select}\NormalTok{(genome, length) }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{arrange}\NormalTok{(}\FunctionTok{desc}\NormalTok{(length))}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## # A tibble: 4 x 2
+##   genome  length
+##   <chr>    <dbl>
+## 1 g4.fa  4000000
+## 2 g2.fa  3500000
+## 3 g1.fa  2000000
+## 4 g3.fa  1500000
+\end{verbatim}
+
+``Take \texttt{genome\_info}, \textbf{and then} select two columns,
+\textbf{and then} sort by length (largest first).''
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\section{6. The main table verbs}\label{the-main-table-verbs}
+
+These five functions do most of the work.
+
+\subsection{\texorpdfstring{\texttt{select()}: choose
+columns}{select(): choose columns}}\label{select-choose-columns}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{genome\_info }\SpecialCharTok{\%\textgreater{}\%} \FunctionTok{select}\NormalTok{(genome, length)   }\CommentTok{\# keep these}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## # A tibble: 4 x 2
+##   genome  length
+##   <chr>    <dbl>
+## 1 g1.fa  2000000
+## 2 g2.fa  3500000
+## 3 g3.fa  1500000
+## 4 g4.fa  4000000
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{genome\_info }\SpecialCharTok{\%\textgreater{}\%} \FunctionTok{select}\NormalTok{(}\SpecialCharTok{{-}}\NormalTok{length)          }\CommentTok{\# drop length (the minus means "except")}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## # A tibble: 4 x 3
+##   genome completeness   N50
+##   <chr>         <dbl> <dbl>
+## 1 g1.fa            95 30000
+## 2 g2.fa            88 12000
+## 3 g3.fa            99 45000
+## 4 g4.fa            72  8000
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{genome\_info }\SpecialCharTok{\%\textgreater{}\%} \FunctionTok{select}\NormalTok{(}\DecValTok{1}\SpecialCharTok{:}\DecValTok{3}\NormalTok{)              }\CommentTok{\# keep columns 1 to 3}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## # A tibble: 4 x 3
+##   genome  length completeness
+##   <chr>    <dbl>        <dbl>
+## 1 g1.fa  2000000           95
+## 2 g2.fa  3500000           88
+## 3 g3.fa  1500000           99
+## 4 g4.fa  4000000           72
+\end{verbatim}
+
+\subsection{\texorpdfstring{\texttt{rename()}: change a column
+name}{rename(): change a column name}}\label{rename-change-a-column-name}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{genome\_info }\SpecialCharTok{\%\textgreater{}\%} \FunctionTok{rename}\NormalTok{(}\AttributeTok{genome\_id =} \DecValTok{1}\NormalTok{)    }\CommentTok{\# rename the first column}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## # A tibble: 4 x 4
+##   genome_id  length completeness   N50
+##   <chr>       <dbl>        <dbl> <dbl>
+## 1 g1.fa     2000000           95 30000
+## 2 g2.fa     3500000           88 12000
+## 3 g3.fa     1500000           99 45000
+## 4 g4.fa     4000000           72  8000
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{genome\_info }\SpecialCharTok{\%\textgreater{}\%} \FunctionTok{rename}\NormalTok{(}\AttributeTok{size =}\NormalTok{ length)    }\CommentTok{\# new name = old name}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## # A tibble: 4 x 4
+##   genome    size completeness   N50
+##   <chr>    <dbl>        <dbl> <dbl>
+## 1 g1.fa  2000000           95 30000
+## 2 g2.fa  3500000           88 12000
+## 3 g3.fa  1500000           99 45000
+## 4 g4.fa  4000000           72  8000
+\end{verbatim}
+
+In the script, \texttt{dplyr::rename(genome=1)} makes sure the first
+column is called \texttt{genome}, whatever it was called in the file.
+
+\subsection{\texorpdfstring{\texttt{mutate()}: create or modify
+columns}{mutate(): create or modify columns}}\label{mutate-create-or-modify-columns}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{genome\_info }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{mutate}\NormalTok{(}\AttributeTok{length\_mb =}\NormalTok{ length }\SpecialCharTok{/} \DecValTok{1000000}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## # A tibble: 4 x 5
+##   genome  length completeness   N50 length_mb
+##   <chr>    <dbl>        <dbl> <dbl>     <dbl>
+## 1 g1.fa  2000000           95 30000       2  
+## 2 g2.fa  3500000           88 12000       3.5
+## 3 g3.fa  1500000           99 45000       1.5
+## 4 g4.fa  4000000           72  8000       4
+\end{verbatim}
+
+The new column \texttt{length\_mb} is added at the end. If you give
+\texttt{mutate()} an existing name, that column is \textbf{replaced}:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{genome\_info }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{mutate}\NormalTok{(}\AttributeTok{genome =} \FunctionTok{str\_remove}\NormalTok{(genome, }\StringTok{"}\SpecialCharTok{\textbackslash{}\textbackslash{}}\StringTok{.fa$"}\NormalTok{))}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## # A tibble: 4 x 4
+##   genome  length completeness   N50
+##   <chr>    <dbl>        <dbl> <dbl>
+## 1 g1     2000000           95 30000
+## 2 g2     3500000           88 12000
+## 3 g3     1500000           99 45000
+## 4 g4     4000000           72  8000
+\end{verbatim}
+
+\subsection{\texorpdfstring{\texttt{filter()}: choose
+rows}{filter(): choose rows}}\label{filter-choose-rows}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{genome\_info }\SpecialCharTok{\%\textgreater{}\%} \FunctionTok{filter}\NormalTok{(completeness }\SpecialCharTok{\textgreater{}} \DecValTok{90}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## # A tibble: 2 x 4
+##   genome  length completeness   N50
+##   <chr>    <dbl>        <dbl> <dbl>
+## 1 g1.fa  2000000           95 30000
+## 2 g3.fa  1500000           99 45000
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{genome\_info }\SpecialCharTok{\%\textgreater{}\%} \FunctionTok{filter}\NormalTok{(genome }\SpecialCharTok{==} \StringTok{"g1.fa"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## # A tibble: 1 x 4
+##   genome  length completeness   N50
+##   <chr>    <dbl>        <dbl> <dbl>
+## 1 g1.fa  2000000           95 30000
+\end{verbatim}
+
+\subsection{\texorpdfstring{\texttt{arrange()}: sort
+rows}{arrange(): sort rows}}\label{arrange-sort-rows}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{genome\_info }\SpecialCharTok{\%\textgreater{}\%} \FunctionTok{arrange}\NormalTok{(completeness)        }\CommentTok{\# ascending}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## # A tibble: 4 x 4
+##   genome  length completeness   N50
+##   <chr>    <dbl>        <dbl> <dbl>
+## 1 g4.fa  4000000           72  8000
+## 2 g2.fa  3500000           88 12000
+## 3 g1.fa  2000000           95 30000
+## 4 g3.fa  1500000           99 45000
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{genome\_info }\SpecialCharTok{\%\textgreater{}\%} \FunctionTok{arrange}\NormalTok{(}\FunctionTok{desc}\NormalTok{(completeness))  }\CommentTok{\# descending}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## # A tibble: 4 x 4
+##   genome  length completeness   N50
+##   <chr>    <dbl>        <dbl> <dbl>
+## 1 g3.fa  1500000           99 45000
+## 2 g1.fa  2000000           95 30000
+## 3 g2.fa  3500000           88 12000
+## 4 g4.fa  4000000           72  8000
+\end{verbatim}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\section{\texorpdfstring{7. Working with text
+(\texttt{stringr})}{7. Working with text (stringr)}}\label{working-with-text-stringr}
+
+Genome names and taxonomy are text. The \texttt{str\_*} functions modify
+text.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{str\_remove}\NormalTok{(}\StringTok{"g1.fa"}\NormalTok{, }\StringTok{"}\SpecialCharTok{\textbackslash{}\textbackslash{}}\StringTok{.fa$"}\NormalTok{)                       }\CommentTok{\# remove a pattern}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## [1] "g1"
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{str\_replace}\NormalTok{(}\StringTok{"p\_\_Firmicutes"}\NormalTok{, }\StringTok{"p\_\_"}\NormalTok{, }\StringTok{""}\NormalTok{)             }\CommentTok{\# replace a pattern}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## [1] "Firmicutes"
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{str\_replace\_all}\NormalTok{(}\StringTok{"d\_\_Bacteria;p\_\_Firmicutes"}\NormalTok{, }\StringTok{".\_\_"}\NormalTok{, }\StringTok{""}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## [1] "Bacteria;Firmicutes"
+\end{verbatim}
+
+The second argument is a \textbf{pattern} (a regular expression):
+
+\begin{itemize}
+\tightlist
+\item
+  \texttt{\textbackslash{}\textbackslash{}.} means a real dot (a plain
+  \texttt{.} means ``any character'').
+\item
+  \texttt{\$} means ``at the end of the text''.
+\item
+  \texttt{.\_\_} means ``any character followed by two underscores'',
+  which matches \texttt{d\_\_}, \texttt{p\_\_}, \texttt{c\_\_} and so
+  on.
+\end{itemize}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\section{\texorpdfstring{8. Splitting a column:
+\texttt{separate()}}{8. Splitting a column: separate()}}\label{splitting-a-column-separate}
+
+GTDB-Tk gives the whole taxonomy as one text string:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{genome\_taxonomy }\OtherTok{\textless{}{-}} \FunctionTok{tibble}\NormalTok{(}
+  \AttributeTok{genome =} \FunctionTok{c}\NormalTok{(}\StringTok{"g1"}\NormalTok{, }\StringTok{"g2"}\NormalTok{, }\StringTok{"g3"}\NormalTok{, }\StringTok{"g4"}\NormalTok{),}
+  \AttributeTok{classification =} \FunctionTok{c}\NormalTok{(}
+    \StringTok{"d\_\_Bacteria;p\_\_Firmicutes;c\_\_Bacilli;o\_\_Lactobacillales;f\_\_Lactobacillaceae;g\_\_Lactobacillus;s\_\_Lactobacillus sp1"}\NormalTok{,}
+    \StringTok{"d\_\_Bacteria;p\_\_Proteobacteria;c\_\_Gammaproteobacteria;o\_\_Enterobacterales;f\_\_Enterobacteriaceae;g\_\_Escherichia;s\_\_Escherichia coli"}\NormalTok{,}
+    \StringTok{"d\_\_Bacteria;p\_\_Firmicutes;c\_\_Clostridia;o\_\_Clostridiales;f\_\_Clostridiaceae;g\_\_Clostridium;s\_\_Clostridium sp2"}\NormalTok{,}
+    \StringTok{"d\_\_Bacteria;p\_\_Bacteroidota;c\_\_Bacteroidia;o\_\_Bacteroidales;f\_\_Bacteroidaceae;g\_\_Bacteroides;s\_\_Bacteroides sp3"}
+\NormalTok{  )}
+\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+We clean the prefixes and split the string at each \texttt{;}:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{genome\_taxonomy }\OtherTok{\textless{}{-}}\NormalTok{ genome\_taxonomy }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{mutate}\NormalTok{(}\AttributeTok{classification =} \FunctionTok{str\_replace\_all}\NormalTok{(classification, }\StringTok{".\_\_"}\NormalTok{, }\StringTok{""}\NormalTok{)) }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{separate}\NormalTok{(}\AttributeTok{col =}\NormalTok{ classification,}
+           \AttributeTok{sep =} \StringTok{";"}\NormalTok{,}
+           \AttributeTok{into =} \FunctionTok{c}\NormalTok{(}\StringTok{"domain"}\NormalTok{, }\StringTok{"phylum"}\NormalTok{, }\StringTok{"class"}\NormalTok{, }\StringTok{"order"}\NormalTok{, }\StringTok{"family"}\NormalTok{, }\StringTok{"genus"}\NormalTok{, }\StringTok{"species"}\NormalTok{))}
+
+\NormalTok{genome\_taxonomy}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## # A tibble: 4 x 8
+##   genome domain   phylum         class               order  family genus species
+##   <chr>  <chr>    <chr>          <chr>               <chr>  <chr>  <chr> <chr>  
+## 1 g1     Bacteria Firmicutes     Bacilli             Lacto~ Lacto~ Lact~ Lactob~
+## 2 g2     Bacteria Proteobacteria Gammaproteobacteria Enter~ Enter~ Esch~ Escher~
+## 3 g3     Bacteria Firmicutes     Clostridia          Clost~ Clost~ Clos~ Clostr~
+## 4 g4     Bacteria Bacteroidota   Bacteroidia         Bacte~ Bacte~ Bact~ Bacter~
+\end{verbatim}
+
+One text column became seven columns, one per taxonomic rank.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\section{\texorpdfstring{9. Joining tables:
+\texttt{inner\_join()}}{9. Joining tables: inner\_join()}}\label{joining-tables-inner_join}
+
+We have information about the same genomes in two tables. We want a
+single table.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Make the names match first (remove ".fa")}
+\NormalTok{genome\_info }\OtherTok{\textless{}{-}}\NormalTok{ genome\_info }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{mutate}\NormalTok{(}\AttributeTok{genome =} \FunctionTok{str\_remove}\NormalTok{(genome, }\StringTok{"}\SpecialCharTok{\textbackslash{}\textbackslash{}}\StringTok{.fa$"}\NormalTok{))}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{genome\_metadata }\OtherTok{\textless{}{-}} \FunctionTok{inner\_join}\NormalTok{(genome\_taxonomy, genome\_info, }\AttributeTok{by =} \StringTok{"genome"}\NormalTok{)}
+\NormalTok{genome\_metadata}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## # A tibble: 4 x 11
+##   genome domain   phylum    class order family genus species length completeness
+##   <chr>  <chr>    <chr>     <chr> <chr> <chr>  <chr> <chr>    <dbl>        <dbl>
+## 1 g1     Bacteria Firmicut~ Baci~ Lact~ Lacto~ Lact~ Lactob~  2  e6           95
+## 2 g2     Bacteria Proteoba~ Gamm~ Ente~ Enter~ Esch~ Escher~  3.5e6           88
+## 3 g3     Bacteria Firmicut~ Clos~ Clos~ Clost~ Clos~ Clostr~  1.5e6           99
+## 4 g4     Bacteria Bacteroi~ Bact~ Bact~ Bacte~ Bact~ Bacter~  4  e6           72
+## # i 1 more variable: N50 <dbl>
+\end{verbatim}
+
+\texttt{by\ =\ "genome"} is the \textbf{key}: rows are matched when
+their \texttt{genome} value is identical.
+
+\begin{itemize}
+\tightlist
+\item
+  \texttt{inner\_join()} keeps only genomes present in \textbf{both}
+  tables.
+\item
+  \texttt{left\_join(a,\ b)} keeps all rows of \texttt{a}.
+\item
+  \texttt{right\_join(a,\ b)} keeps all rows of \texttt{b}.
+\end{itemize}
+
+If the names differ (\texttt{g1.fa} vs \texttt{g1}), nothing matches.
+That's why the cleaning step comes first.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\section{10. Count tables: genomes in rows, samples in
+columns}\label{count-tables-genomes-in-rows-samples-in-columns}
+
+This is the main data type of the course. Each row is a genome, each
+column a sample, and each cell the number of reads.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{read\_counts }\OtherTok{\textless{}{-}} \FunctionTok{tibble}\NormalTok{(}
+  \AttributeTok{genome =} \FunctionTok{c}\NormalTok{(}\StringTok{"g1"}\NormalTok{, }\StringTok{"g2"}\NormalTok{, }\StringTok{"g3"}\NormalTok{, }\StringTok{"g4"}\NormalTok{),}
+  \AttributeTok{S1     =} \FunctionTok{c}\NormalTok{(}\DecValTok{1000}\NormalTok{, }\DecValTok{50}\NormalTok{, }\DecValTok{0}\NormalTok{, }\DecValTok{3000}\NormalTok{),}
+  \AttributeTok{S2     =} \FunctionTok{c}\NormalTok{(}\DecValTok{200}\NormalTok{, }\DecValTok{4000}\NormalTok{, }\DecValTok{10}\NormalTok{, }\DecValTok{0}\NormalTok{),}
+  \AttributeTok{S3     =} \FunctionTok{c}\NormalTok{(}\DecValTok{0}\NormalTok{, }\DecValTok{500}\NormalTok{, }\DecValTok{2500}\NormalTok{, }\DecValTok{60}\NormalTok{)}
+\NormalTok{)}
+
+\NormalTok{read\_counts}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## # A tibble: 4 x 4
+##   genome    S1    S2    S3
+##   <chr>  <dbl> <dbl> <dbl>
+## 1 g1      1000   200     0
+## 2 g2        50  4000   500
+## 3 g3         0    10  2500
+## 4 g4      3000     0    60
+\end{verbatim}
+
+The covered bases (how many bases of each genome received at least one
+read):
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{basehits }\OtherTok{\textless{}{-}} \FunctionTok{tibble}\NormalTok{(}
+  \AttributeTok{genome =} \FunctionTok{c}\NormalTok{(}\StringTok{"g1"}\NormalTok{, }\StringTok{"g2"}\NormalTok{, }\StringTok{"g3"}\NormalTok{, }\StringTok{"g4"}\NormalTok{),}
+  \AttributeTok{S1     =} \FunctionTok{c}\NormalTok{(}\DecValTok{1900000}\NormalTok{, }\DecValTok{100000}\NormalTok{, }\DecValTok{0}\NormalTok{, }\DecValTok{3800000}\NormalTok{),}
+  \AttributeTok{S2     =} \FunctionTok{c}\NormalTok{(}\DecValTok{1000000}\NormalTok{, }\DecValTok{3400000}\NormalTok{, }\DecValTok{20000}\NormalTok{, }\DecValTok{0}\NormalTok{),}
+  \AttributeTok{S3     =} \FunctionTok{c}\NormalTok{(}\DecValTok{0}\NormalTok{, }\DecValTok{2800000}\NormalTok{, }\DecValTok{1450000}\NormalTok{, }\DecValTok{150000}\NormalTok{)}
+\NormalTok{)}
+
+\NormalTok{basehits}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## # A tibble: 4 x 4
+##   genome      S1      S2      S3
+##   <chr>    <dbl>   <dbl>   <dbl>
+## 1 g1     1900000 1000000       0
+## 2 g2      100000 3400000 2800000
+## 3 g3           0   20000 1450000
+## 4 g4     3800000       0  150000
+\end{verbatim}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\section{11. Row order matters}\label{row-order-matters}
+
+When we divide one table by a column of \textbf{another} table, R
+matches \textbf{by position} (first row with first row), not by name. If
+the rows are in a different order, the result is silently wrong.
+
+First, check the order:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{basehits}\SpecialCharTok{$}\NormalTok{genome}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## [1] "g1" "g2" "g3" "g4"
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{read\_counts}\SpecialCharTok{$}\NormalTok{genome}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## [1] "g1" "g2" "g3" "g4"
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{genome\_metadata}\SpecialCharTok{$}\NormalTok{genome}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## [1] "g1" "g2" "g3" "g4"
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{identical}\NormalTok{(basehits}\SpecialCharTok{$}\NormalTok{genome, genome\_metadata}\SpecialCharTok{$}\NormalTok{genome)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## [1] TRUE
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{identical}\NormalTok{(basehits}\SpecialCharTok{$}\NormalTok{genome, read\_counts}\SpecialCharTok{$}\NormalTok{genome)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## [1] TRUE
+\end{verbatim}
+
+\texttt{identical()} gives \texttt{TRUE} when both are exactly the same.
+In the script, \texttt{arrange(match(genome,\ read\_counts\$genome))}
+forces the rows into the same order. \texttt{match(x,\ y)} returns the
+position of each element of \texttt{x} in \texttt{y}:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{match}\NormalTok{(}\FunctionTok{c}\NormalTok{(}\StringTok{"g3"}\NormalTok{, }\StringTok{"g1"}\NormalTok{), }\FunctionTok{c}\NormalTok{(}\StringTok{"g1"}\NormalTok{, }\StringTok{"g2"}\NormalTok{, }\StringTok{"g3"}\NormalTok{, }\StringTok{"g4"}\NormalTok{))}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## [1] 3 1
+\end{verbatim}
+
+Here is a table in the wrong order, and how to fix it:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{shuffled }\OtherTok{\textless{}{-}}\NormalTok{ basehits }\SpecialCharTok{\%\textgreater{}\%} \FunctionTok{arrange}\NormalTok{(}\FunctionTok{desc}\NormalTok{(genome))}
+\NormalTok{shuffled}\SpecialCharTok{$}\NormalTok{genome}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## [1] "g4" "g3" "g2" "g1"
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{identical}\NormalTok{(basehits}\SpecialCharTok{$}\NormalTok{genome, shuffled}\SpecialCharTok{$}\NormalTok{genome)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## [1] FALSE
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{fixed }\OtherTok{\textless{}{-}}\NormalTok{ shuffled }\SpecialCharTok{\%\textgreater{}\%} \FunctionTok{arrange}\NormalTok{(}\FunctionTok{match}\NormalTok{(genome, read\_counts}\SpecialCharTok{$}\NormalTok{genome))}
+\FunctionTok{identical}\NormalTok{(basehits}\SpecialCharTok{$}\NormalTok{genome, fixed}\SpecialCharTok{$}\NormalTok{genome)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## [1] TRUE
+\end{verbatim}
+
+\begin{quote}
+\textbf{Good habit:} after reordering, always check with
+\texttt{identical()}.
+\end{quote}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\section{\texorpdfstring{12. Applying an operation to many columns:
+\texttt{across()}}{12. Applying an operation to many columns: across()}}\label{applying-an-operation-to-many-columns-across}
+
+Inside \texttt{mutate()}, \texttt{across()} applies the same operation
+to several columns.
+
+\begin{itemize}
+\tightlist
+\item
+  \texttt{where(is.numeric)} selects all numeric columns (here: the
+  samples, but not the text column \texttt{genome}).
+\item
+  \texttt{\textasciitilde{}\ ...} defines the operation. The dot
+  \texttt{.} stands for ``the current column''.
+\end{itemize}
+
+\subsection{Coverage = covered bases / genome
+length}\label{coverage-covered-bases-genome-length}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{genome\_coverage }\OtherTok{\textless{}{-}}\NormalTok{ basehits }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{mutate}\NormalTok{(}\FunctionTok{across}\NormalTok{(}\FunctionTok{where}\NormalTok{(is.numeric), }\SpecialCharTok{\textasciitilde{}}\NormalTok{ . }\SpecialCharTok{/}\NormalTok{ genome\_metadata}\SpecialCharTok{$}\NormalTok{length))}
+
+\NormalTok{genome\_coverage}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## # A tibble: 4 x 4
+##   genome     S1     S2     S3
+##   <chr>   <dbl>  <dbl>  <dbl>
+## 1 g1     0.95   0.5    0     
+## 2 g2     0.0286 0.971  0.8   
+## 3 g3     0      0.0133 0.967 
+## 4 g4     0.95   0      0.0375
+\end{verbatim}
+
+Each sample column was divided by the genome lengths. For example,
+\texttt{g1} in \texttt{S1}: 1,900,000 / 2,000,000 = 0.95, which means
+95\% of the genome is covered.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\section{\texorpdfstring{13. Conditions with \texttt{ifelse()}:
+filtering by
+coverage}{13. Conditions with ifelse(): filtering by coverage}}\label{conditions-with-ifelse-filtering-by-coverage}
+
+\texttt{ifelse(test,\ value\_if\_TRUE,\ value\_if\_FALSE)} makes a
+decision for every element.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{ifelse}\NormalTok{(}\FunctionTok{c}\NormalTok{(}\FloatTok{0.95}\NormalTok{, }\FloatTok{0.02}\NormalTok{, }\FloatTok{0.40}\NormalTok{) }\SpecialCharTok{\textgreater{}} \FloatTok{0.3}\NormalTok{, }\DecValTok{1}\NormalTok{, }\DecValTok{0}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## [1] 1 0 1
+\end{verbatim}
+
+Apply it to the whole coverage table to get a presence/absence matrix:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{min\_coverage }\OtherTok{\textless{}{-}} \FloatTok{0.3}
+
+\NormalTok{presence }\OtherTok{\textless{}{-}}\NormalTok{ genome\_coverage }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{mutate}\NormalTok{(}\FunctionTok{across}\NormalTok{(}\FunctionTok{where}\NormalTok{(is.numeric), }\SpecialCharTok{\textasciitilde{}} \FunctionTok{ifelse}\NormalTok{(. }\SpecialCharTok{\textgreater{}}\NormalTok{ min\_coverage, }\DecValTok{1}\NormalTok{, }\DecValTok{0}\NormalTok{)))}
+
+\NormalTok{presence}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## # A tibble: 4 x 4
+##   genome    S1    S2    S3
+##   <chr>  <dbl> <dbl> <dbl>
+## 1 g1         1     1     0
+## 2 g2         0     1     1
+## 3 g3         0     0     1
+## 4 g4         1     0     0
+\end{verbatim}
+
+Now multiply by the original read counts, so only the reads of
+``present'' genomes are kept. \texttt{cur\_column()} is the name of the
+column being processed, so each sample is multiplied by the same sample
+of \texttt{read\_counts}.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{read\_counts\_filt }\OtherTok{\textless{}{-}}\NormalTok{ presence }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{mutate}\NormalTok{(}\FunctionTok{across}\NormalTok{(}\SpecialCharTok{{-}}\DecValTok{1}\NormalTok{, }\SpecialCharTok{\textasciitilde{}}\NormalTok{ . }\SpecialCharTok{*}\NormalTok{ read\_counts[[}\FunctionTok{cur\_column}\NormalTok{()]]))}
+
+\NormalTok{read\_counts\_filt}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## # A tibble: 4 x 4
+##   genome    S1    S2    S3
+##   <chr>  <dbl> <dbl> <dbl>
+## 1 g1      1000   200     0
+## 2 g2         0  4000   500
+## 3 g3         0     0  2500
+## 4 g4      3000     0     0
+\end{verbatim}
+
+Compare \texttt{read\_counts} and \texttt{read\_counts\_filt}. For
+example, \texttt{g4} in \texttt{S3} has 60 reads but only 150,000 /
+4,000,000 = 3.75\% coverage. It is below the threshold, so it becomes 0.
+
+\begin{itemize}
+\tightlist
+\item
+  \texttt{across(-1,\ ...)} means ``all columns except the first''.
+\item
+  \texttt{read\_counts{[}{[}"S1"{]}{]}} extracts the column called
+  \texttt{S1}.
+\end{itemize}
+
+Total number of O values
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{read\_counts\_filt }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{select}\NormalTok{(}\FunctionTok{where}\NormalTok{(is.numeric)) }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{summarise}\NormalTok{(}\AttributeTok{total\_zeros =} \FunctionTok{sum}\NormalTok{(. }\SpecialCharTok{==} \DecValTok{0}\NormalTok{, }\AttributeTok{na.rm =} \ConstantTok{TRUE}\NormalTok{))}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## # A tibble: 1 x 1
+##   total_zeros
+##         <int>
+## 1           6
+\end{verbatim}
+
+O values per sample
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{read\_counts\_filt }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{summarise}\NormalTok{(}\FunctionTok{across}\NormalTok{(}\SpecialCharTok{{-}}\NormalTok{genome, }\SpecialCharTok{\textasciitilde{}} \FunctionTok{sum}\NormalTok{(.x }\SpecialCharTok{==} \DecValTok{0}\NormalTok{, }\AttributeTok{na.rm =} \ConstantTok{TRUE}\NormalTok{)))}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## # A tibble: 1 x 3
+##      S1    S2    S3
+##   <int> <int> <int>
+## 1     2     2     2
+\end{verbatim}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\section{14. From reads to genome
+counts}\label{from-reads-to-genome-counts}
+
+Bigger genomes get more reads just because they are bigger. We divide by
+the number of reads needed to cover the genome once
+(\texttt{length\ /\ readlength}).
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{readlength }\OtherTok{\textless{}{-}} \DecValTok{150}
+
+\NormalTok{genome\_counts\_filt }\OtherTok{\textless{}{-}}\NormalTok{ read\_counts\_filt }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{mutate}\NormalTok{(}\FunctionTok{across}\NormalTok{(}\FunctionTok{where}\NormalTok{(is.numeric), }\SpecialCharTok{\textasciitilde{}}\NormalTok{ . }\SpecialCharTok{/}\NormalTok{ (genome\_metadata}\SpecialCharTok{$}\NormalTok{length }\SpecialCharTok{/}\NormalTok{ readlength)))}
+
+\NormalTok{genome\_counts\_filt}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## # A tibble: 4 x 4
+##   genome    S1    S2     S3
+##   <chr>  <dbl> <dbl>  <dbl>
+## 1 g1     0.075 0.015 0     
+## 2 g2     0     0.171 0.0214
+## 3 g3     0     0     0.25  
+## 4 g4     0.112 0     0
+\end{verbatim}
+
+The values are now comparable between genomes: roughly ``how many copies
+of this genome are in the sample''.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\section{15. Phylogenetic trees}\label{phylogenetic-trees}
+
+A tree shows how the genomes are related. We create a small one here
+(the real script uses \texttt{read\_tree()} on a file).
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{set.seed}\NormalTok{(}\DecValTok{1}\NormalTok{)}
+\NormalTok{big\_tree }\OtherTok{\textless{}{-}} \FunctionTok{rtree}\NormalTok{(}\DecValTok{7}\NormalTok{, }\AttributeTok{tip.label =} \FunctionTok{c}\NormalTok{(}\StringTok{"g1"}\NormalTok{, }\StringTok{"g2"}\NormalTok{, }\StringTok{"g3"}\NormalTok{, }\StringTok{"g4"}\NormalTok{, }\StringTok{"ref1"}\NormalTok{, }\StringTok{"ref2"}\NormalTok{, }\StringTok{"ref3"}\NormalTok{))}
+
+\NormalTok{big\_tree}\SpecialCharTok{$}\NormalTok{tip.label     }\CommentTok{\# the tips of the tree}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## [1] "g2"   "ref1" "g3"   "ref3" "g4"   "g1"   "ref2"
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{plot}\NormalTok{(big\_tree)}
+\end{Highlighting}
+\end{Shaded}
+
+\pandocbounded{\includegraphics[keepaspectratio]{00_basics_files/figure-latex/plot_big_tree-1.pdf}}
+
+The big tree has reference genomes we don't have in our samples.
+\texttt{keep.tip()} prunes it to the tips we want:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{genome\_tree }\OtherTok{\textless{}{-}} \FunctionTok{keep.tip}\NormalTok{(big\_tree, }\AttributeTok{tip =}\NormalTok{ genome\_metadata}\SpecialCharTok{$}\NormalTok{genome)}
+
+\NormalTok{genome\_tree}\SpecialCharTok{$}\NormalTok{tip.label}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## [1] "g2" "g3" "g4" "g1"
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{plot}\NormalTok{(genome\_tree)}
+\end{Highlighting}
+\end{Shaded}
+
+\pandocbounded{\includegraphics[keepaspectratio]{00_basics_files/figure-latex/keep_tip-1.pdf}}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\section{16. Named vectors: the colour
+scheme}\label{named-vectors-the-colour-scheme}
+
+A vector can have \textbf{names} for each element. The script uses one
+to link each phylum with a colour.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{phylum\_colors }\OtherTok{\textless{}{-}} \FunctionTok{c}\NormalTok{(}\AttributeTok{Bacteroidota =} \StringTok{"\#e08214"}\NormalTok{,}
+                   \AttributeTok{Firmicutes =} \StringTok{"\#1b7837"}\NormalTok{,}
+                   \AttributeTok{Proteobacteria =} \StringTok{"\#762a83"}\NormalTok{)}
+
+\NormalTok{phylum\_colors[}\StringTok{"Firmicutes"}\NormalTok{]}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## Firmicutes 
+##  "#1b7837"
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{names}\NormalTok{(phylum\_colors)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## [1] "Bacteroidota"   "Firmicutes"     "Proteobacteria"
+\end{verbatim}
+
+A table can be turned into a named vector with \texttt{pull()}:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{colour\_table }\OtherTok{\textless{}{-}} \FunctionTok{tibble}\NormalTok{(}
+  \AttributeTok{phylum =} \FunctionTok{c}\NormalTok{(}\StringTok{"Bacteroidota"}\NormalTok{, }\StringTok{"Firmicutes"}\NormalTok{, }\StringTok{"Proteobacteria"}\NormalTok{),}
+  \AttributeTok{colors =} \FunctionTok{c}\NormalTok{(}\StringTok{"\#e08214"}\NormalTok{, }\StringTok{"\#1b7837"}\NormalTok{, }\StringTok{"\#762a83"}\NormalTok{)}
+\NormalTok{)}
+
+\NormalTok{colour\_table }\SpecialCharTok{\%\textgreater{}\%} \FunctionTok{pull}\NormalTok{(colors, }\AttributeTok{name =}\NormalTok{ phylum)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+##   Bacteroidota     Firmicutes Proteobacteria 
+##      "#e08214"      "#1b7837"      "#762a83"
+\end{verbatim}
+
+Here is why this is useful: a plot can use the vector to colour each
+phylum consistently.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{genome\_metadata }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{ggplot}\NormalTok{(}\FunctionTok{aes}\NormalTok{(}\AttributeTok{x =}\NormalTok{ genome, }\AttributeTok{y =}\NormalTok{ length, }\AttributeTok{fill =}\NormalTok{ phylum)) }\SpecialCharTok{+}
+  \FunctionTok{geom\_col}\NormalTok{() }\SpecialCharTok{+}
+  \FunctionTok{scale\_fill\_manual}\NormalTok{(}\AttributeTok{values =}\NormalTok{ phylum\_colors) }\SpecialCharTok{+}
+  \FunctionTok{theme\_minimal}\NormalTok{()}
+\end{Highlighting}
+\end{Shaded}
+
+\pandocbounded{\includegraphics[keepaspectratio]{00_basics_files/figure-latex/colour_plot-1.pdf}}
+
+In \texttt{ggplot()} you build a plot in layers joined with \texttt{+}:
+
+\begin{itemize}
+\tightlist
+\item
+  \texttt{aes()} says which columns go on the axes and colours.
+\item
+  \texttt{geom\_col()} draws bars.
+\item
+  \texttt{scale\_fill\_manual()} sets our colours.
+\item
+  \texttt{theme\_minimal()} cleans the look.
+\end{itemize}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\section{17. Saving and loading
+objects}\label{saving-and-loading-objects}
+
+Preparing the data takes several steps. We save the final objects once,
+and each later analysis loads them.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{save}\NormalTok{(genome\_metadata,}
+\NormalTok{     sample\_metadata,}
+\NormalTok{     genome\_counts\_filt,}
+\NormalTok{     genome\_tree,}
+\NormalTok{     phylum\_colors,}
+     \AttributeTok{file =} \StringTok{"resources/MY\_DATA.Rdata"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+To load them in another script:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{load}\NormalTok{(}\StringTok{"resources/MY\_DATA.Rdata"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+After \texttt{load()}, all the saved objects appear in your
+\emph{Environment} panel.
+
+\end{document}
