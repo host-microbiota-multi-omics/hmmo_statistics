@@ -1,0 +1,537 @@
+---
+title: "R basics for the data preparation script"
+author: "HMMO statistics"
+output: pdf_document
+---
+
+# Introduction
+
+- Run each chunk with the green arrow (or `Ctrl/Cmd + Shift + Enter`).
+- Look at the output below the chunk and compare it with the code.
+- Change a number or a name and run it again. Breaking things is the best way to learn.
+
+**Packages**
+```{r setup, warning=FALSE, message=FALSE}
+library(tidyverse)
+library(phyloseq)
+library(ape)
+```
+
+> If a package is missing, install it once with `install.packages("tidyverse")` and `install.packages("phyloseq")`.
+
+
+**Built-in functions, no additional packages are needed for these:**
+```{r}
+getwd() # Get current working directory
+list.files() # List files and folders
+dir.create("my_folder") # Create a folder
+file.remove("my_folder") # Delete a folder
+file.rename("old", "new")	# Rename a folder
+```
+
+# 1. R as a calculator and objects
+
+R can do arithmetic. The result is printed below the chunk.
+
+```{r calc}
+2 + 3
+10 / 4
+```
+
+An **object** stores a value under a name. We create it with the arrow `<-` (read it as "gets"). Names are case sensitive.
+
+```{r objects}
+min_coverage <- 0.3
+readlength <- 150
+
+min_coverage
+readlength * 2
+```
+
+---
+
+# 2. Vectors: several values in one object
+
+A **vector** is a list of values of the same type. We create one with `c()` (combine).
+
+```{r vectors}
+genome_length <- c(2000000, 3500000, 1500000, 4000000)
+genome_names  <- c("g1", "g2", "g3", "g4")
+
+genome_length
+genome_names
+```
+
+Operations on a vector are applied to **every element** at once.
+
+```{r vector_ops}
+genome_length / 150
+genome_length / 1000000
+```
+
+Useful things to do with a vector:
+
+```{r vector_tools}
+length(genome_length)    # how many elements
+sum(genome_length)       # total
+genome_length[2]         # the second element
+genome_length > 2500000  # TRUE/FALSE for each element
+```
+---
+
+# 3. Data frames and tibbles: tables
+
+A table with rows and columns is a **data frame**. The tidyverse version is called a **tibble**. Each column is a vector.
+
+```{r tibble}
+genome_info <- tibble(
+  genome        = c("g1.fa", "g2.fa", "g3.fa", "g4.fa"),
+  length        = c(2000000, 3500000, 1500000, 4000000),
+  completeness  = c(95, 88, 99, 72),
+  N50           = c(30000, 12000, 45000, 8000)
+)
+
+genome_info
+```
+
+
+Other quick ways to look at a table:
+
+```{r inspect}
+dim(genome_info)     # rows, columns
+nrow(genome_info)    # number of rows
+ncol(genome_info)    # number of columns
+names(genome_info)   # column names
+glimpse(genome_info) # compact overview
+rownames(genome_info) # name of the rows
+colnames(genome_info) # name of the columns
+genome_info$genome    # get one column
+```
+
+---
+
+# 4. Reading files
+
+In the script, the data come from files. The most common functions are:
+
+| Function | File type |
+|---|---|
+| `read_csv()` | comma-separated (`.csv`) |
+| `read_tsv()` | tab-separated (`.tsv`) |
+| `read_tree()` | phylogenetic tree (from the `ape` package) |
+
+Example (don't run it, we don't have this file here):
+
+```{r read_example, eval=FALSE}
+sample_metadata <- read_csv("metadata.csv")
+```
+
+The text inside the quotes is the **path** to the file, relative to the folder where your `.Rmd` file is. If R says "file not found", the path is wrong.
+
+For this tutorial we create the same kind of table from text, so we don't need any files:
+
+```{r read_text}
+sample_metadata <- read_csv(I(
+"sample,species,site
+S1,crow,Denmark
+S2,magpie,Denmark
+S3,crow,Spain"),
+  show_col_types = FALSE)
+
+sample_metadata
+```
+
+---
+
+# 5. The pipe `%>%`: chain operations
+
+The pipe `%>%` takes the result on its left and passes it as the first argument of the function on its right. Read it as "**and then**".
+
+Without the pipe:
+
+```{r no_pipe}
+x <- select(genome_info, genome, length)
+x <- arrange(x, desc(length))
+x
+```
+
+With the pipe, the same thing reads like a recipe:
+
+```{r pipe}
+genome_info %>%
+  select(genome, length) %>%
+  arrange(desc(length))
+```
+
+"Take `genome_info`, **and then** select two columns, **and then** sort by length (largest first)."
+
+---
+
+# 6. The main table verbs
+
+These five functions do most of the work.
+
+## `select()`: choose columns
+
+```{r select}
+genome_info %>% select(genome, length)   # keep these
+genome_info %>% select(-length)          # drop length (the minus means "except")
+genome_info %>% select(1:3)              # keep columns 1 to 3
+```
+
+## `rename()`: change a column name
+
+```{r rename}
+genome_info %>% rename(genome_id = 1)    # rename the first column
+genome_info %>% rename(size = length)    # new name = old name
+```
+
+In the script, `dplyr::rename(genome=1)` makes sure the first column is called `genome`, whatever it was called in the file.
+
+## `mutate()`: create or modify columns
+
+```{r mutate}
+genome_info %>%
+  mutate(length_mb = length / 1000000)
+```
+
+The new column `length_mb` is added at the end. If you give `mutate()` an existing name, that column is **replaced**:
+
+```{r mutate_replace}
+genome_info %>%
+  mutate(genome = str_remove(genome, "\\.fa$"))
+```
+
+## `filter()`: choose rows
+
+```{r filter}
+genome_info %>% filter(completeness > 90)
+genome_info %>% filter(genome == "g1.fa")
+```
+
+## `arrange()`: sort rows
+
+```{r arrange}
+genome_info %>% arrange(completeness)        # ascending
+genome_info %>% arrange(desc(completeness))  # descending
+```
+
+
+---
+
+# 7. Working with text (`stringr`)
+
+Genome names and taxonomy are text. The `str_*` functions modify text.
+
+```{r stringr}
+str_remove("g1.fa", "\\.fa$")                       # remove a pattern
+str_replace("p__Firmicutes", "p__", "")             # replace a pattern
+str_replace_all("d__Bacteria;p__Firmicutes", ".__", "")
+```
+
+The second argument is a **pattern** (a regular expression):
+
+- `\\.` means a real dot (a plain `.` means "any character").
+- `$` means "at the end of the text".
+- `.__` means "any character followed by two underscores", which matches `d__`, `p__`, `c__` and so on.
+
+---
+
+# 8. Splitting a column: `separate()`
+
+GTDB-Tk gives the whole taxonomy as one text string:
+
+```{r taxonomy_raw}
+genome_taxonomy <- tibble(
+  genome = c("g1", "g2", "g3", "g4"),
+  classification = c(
+    "d__Bacteria;p__Firmicutes;c__Bacilli;o__Lactobacillales;f__Lactobacillaceae;g__Lactobacillus;s__Lactobacillus sp1",
+    "d__Bacteria;p__Proteobacteria;c__Gammaproteobacteria;o__Enterobacterales;f__Enterobacteriaceae;g__Escherichia;s__Escherichia coli",
+    "d__Bacteria;p__Firmicutes;c__Clostridia;o__Clostridiales;f__Clostridiaceae;g__Clostridium;s__Clostridium sp2",
+    "d__Bacteria;p__Bacteroidota;c__Bacteroidia;o__Bacteroidales;f__Bacteroidaceae;g__Bacteroides;s__Bacteroides sp3"
+  )
+)
+```
+
+We clean the prefixes and split the string at each `;`:
+
+```{r separate}
+genome_taxonomy <- genome_taxonomy %>%
+  mutate(classification = str_replace_all(classification, ".__", "")) %>%
+  separate(col = classification,
+           sep = ";",
+           into = c("domain", "phylum", "class", "order", "family", "genus", "species"))
+
+genome_taxonomy
+```
+
+One text column became seven columns, one per taxonomic rank.
+
+---
+
+# 9. Joining tables: `inner_join()`
+
+We have information about the same genomes in two tables. We want a single table.
+
+```{r join_prep}
+# Make the names match first (remove ".fa")
+genome_info <- genome_info %>%
+  mutate(genome = str_remove(genome, "\\.fa$"))
+```
+
+```{r join}
+genome_metadata <- inner_join(genome_taxonomy, genome_info, by = "genome")
+genome_metadata
+```
+
+`by = "genome"` is the **key**: rows are matched when their `genome` value is identical.
+
+- `inner_join()` keeps only genomes present in **both** tables.
+- `left_join(a, b)` keeps all rows of `a`.
+- `right_join(a, b)` keeps all rows of `b`.
+
+If the names differ (`g1.fa` vs `g1`), nothing matches. That's why the cleaning step comes first.
+
+---
+
+# 10. Count tables: genomes in rows, samples in columns
+
+This is the main data type of the course. Each row is a genome, each column a sample, and each cell the number of reads.
+
+```{r read_counts}
+read_counts <- tibble(
+  genome = c("g1", "g2", "g3", "g4"),
+  S1     = c(1000, 50, 0, 3000),
+  S2     = c(200, 4000, 10, 0),
+  S3     = c(0, 500, 2500, 60)
+)
+
+read_counts
+```
+
+The covered bases (how many bases of each genome received at least one read):
+
+```{r covered_bases}
+basehits <- tibble(
+  genome = c("g1", "g2", "g3", "g4"),
+  S1     = c(1900000, 100000, 0, 3800000),
+  S2     = c(1000000, 3400000, 20000, 0),
+  S3     = c(0, 2800000, 1450000, 150000)
+)
+
+basehits
+```
+
+---
+
+# 11. Row order matters
+
+When we divide one table by a column of **another** table, R matches **by position** (first row with first row), not by name. If the rows are in a different order, the result is silently wrong.
+
+First, check the order:
+
+```{r order_check}
+basehits$genome
+read_counts$genome
+genome_metadata$genome
+
+identical(basehits$genome, genome_metadata$genome)
+identical(basehits$genome, read_counts$genome)
+```
+
+`identical()` gives `TRUE` when both are exactly the same. In the script, `arrange(match(genome, read_counts$genome))` forces the rows into the same order. `match(x, y)` returns the position of each element of `x` in `y`:
+
+```{r match}
+match(c("g3", "g1"), c("g1", "g2", "g3", "g4"))
+```
+
+Here is a table in the wrong order, and how to fix it:
+
+```{r reorder}
+shuffled <- basehits %>% arrange(desc(genome))
+shuffled$genome
+identical(basehits$genome, shuffled$genome)
+
+fixed <- shuffled %>% arrange(match(genome, read_counts$genome))
+identical(basehits$genome, fixed$genome)
+```
+
+> **Good habit:** after reordering, always check with `identical()`.
+
+---
+
+# 12. Applying an operation to many columns: `across()`
+
+Inside `mutate()`, `across()` applies the same operation to several columns.
+
+- `where(is.numeric)` selects all numeric columns (here: the samples, but not the text column `genome`).
+- `~ ...` defines the operation. The dot `.` stands for "the current column".
+
+## Coverage = covered bases / genome length
+
+```{r coverage}
+genome_coverage <- basehits %>%
+  mutate(across(where(is.numeric), ~ . / genome_metadata$length))
+
+genome_coverage
+```
+
+Each sample column was divided by the genome lengths. For example, `g1` in `S1`: 1,900,000 / 2,000,000 = 0.95, which means 95% of the genome is covered.
+
+---
+
+# 13. Conditions with `ifelse()`: filtering by coverage
+
+`ifelse(test, value_if_TRUE, value_if_FALSE)` makes a decision for every element.
+
+```{r ifelse}
+ifelse(c(0.95, 0.02, 0.40) > 0.3, 1, 0)
+```
+
+Apply it to the whole coverage table to get a presence/absence matrix:
+
+```{r presence}
+min_coverage <- 0.3
+
+presence <- genome_coverage %>%
+  mutate(across(where(is.numeric), ~ ifelse(. > min_coverage, 1, 0)))
+
+presence
+```
+
+Now multiply by the original read counts, so only the reads of "present" genomes are kept. `cur_column()` is the name of the column being processed, so each sample is multiplied by the same sample of `read_counts`.
+
+```{r filter_counts}
+read_counts_filt <- presence %>%
+  mutate(across(-1, ~ . * read_counts[[cur_column()]]))
+
+read_counts_filt
+```
+
+Compare `read_counts` and `read_counts_filt`. For example, `g4` in `S3` has 60 reads but only 150,000 / 4,000,000 = 3.75% coverage. It is below the threshold, so it becomes 0.
+
+- `across(-1, ...)` means "all columns except the first".
+- `read_counts[["S1"]]` extracts the column called `S1`.
+
+Total number of O values
+```{r}
+read_counts_filt %>%
+  select(where(is.numeric)) %>%
+  summarise(total_zeros = sum(. == 0, na.rm = TRUE))
+```
+O values per sample
+```{r}
+read_counts_filt %>%
+  summarise(across(-genome, ~ sum(.x == 0, na.rm = TRUE)))
+```
+
+---
+
+# 14. From reads to genome counts
+
+Bigger genomes get more reads just because they are bigger. We divide by the number of reads needed to cover the genome once (`length / readlength`).
+
+```{r genome_counts}
+readlength <- 150
+
+genome_counts_filt <- read_counts_filt %>%
+  mutate(across(where(is.numeric), ~ . / (genome_metadata$length / readlength)))
+
+genome_counts_filt
+```
+
+The values are now comparable between genomes: roughly "how many copies of this genome are in the sample".
+
+---
+
+# 15. Phylogenetic trees
+
+A tree shows how the genomes are related. We create a small one here (the real script uses `read_tree()` on a file).
+
+```{r tree}
+set.seed(1)
+big_tree <- rtree(7, tip.label = c("g1", "g2", "g3", "g4", "ref1", "ref2", "ref3"))
+
+big_tree$tip.label     # the tips of the tree
+```
+
+```{r plot_big_tree}
+plot(big_tree)
+```
+
+The big tree has reference genomes we don't have in our samples. `keep.tip()` prunes it to the tips we want:
+
+```{r keep_tip}
+genome_tree <- keep.tip(big_tree, tip = genome_metadata$genome)
+
+genome_tree$tip.label
+plot(genome_tree)
+```
+
+---
+
+# 16. Named vectors: the colour scheme
+
+A vector can have **names** for each element. The script uses one to link each phylum with a colour.
+
+```{r named_vector}
+phylum_colors <- c(Bacteroidota = "#e08214",
+                   Firmicutes = "#1b7837",
+                   Proteobacteria = "#762a83")
+
+phylum_colors["Firmicutes"]
+names(phylum_colors)
+```
+
+A table can be turned into a named vector with `pull()`:
+
+```{r pull}
+colour_table <- tibble(
+  phylum = c("Bacteroidota", "Firmicutes", "Proteobacteria"),
+  colors = c("#e08214", "#1b7837", "#762a83")
+)
+
+colour_table %>% pull(colors, name = phylum)
+```
+
+Here is why this is useful: a plot can use the vector to colour each phylum consistently.
+
+```{r colour_plot}
+genome_metadata %>%
+  ggplot(aes(x = genome, y = length, fill = phylum)) +
+  geom_col() +
+  scale_fill_manual(values = phylum_colors) +
+  theme_minimal()
+```
+
+In `ggplot()` you build a plot in layers joined with `+`:
+
+- `aes()` says which columns go on the axes and colours.
+- `geom_col()` draws bars.
+- `scale_fill_manual()` sets our colours.
+- `theme_minimal()` cleans the look.
+
+---
+
+# 17. Saving and loading objects
+
+Preparing the data takes several steps. We save the final objects once, and each later analysis loads them.
+
+```{r save, eval=FALSE}
+save(genome_metadata,
+     sample_metadata,
+     genome_counts_filt,
+     genome_tree,
+     phylum_colors,
+     file = "resources/MY_DATA.Rdata")
+```
+
+To load them in another script:
+
+```{r load_example, eval=FALSE}
+load("resources/MY_DATA.Rdata")
+```
+
+After `load()`, all the saved objects appear in your *Environment* panel.
+
+

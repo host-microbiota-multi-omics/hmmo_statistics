@@ -6,22 +6,13 @@ library(tidyverse)
 library(tinytable)
 ```
 
-## Load and filter the data
+## Load the data
 
 ```{r load_data, comment="", message=FALSE, warning=FALSE}
-load("resources/metagenomics.Rdata")
+load("FOLDER/MY_DATA.Rdata")
 ```
 
-```{r filter_data, comment="", message=FALSE, warning=FALSE}
-genome_counts_filt <- genome_counts_filt %>%
-  select_if(~ !is.numeric(.) || sum(.) != 0) %>%
-  filter(rowSums(across(where(is.numeric)))!=0)
-
-genome_metadata <- genome_metadata %>% 
-  filter(genome %in% genome_counts_filt$genome)
-```
-
-## Stacked barplot
+## Stacked bar plot
 ```{r taxonomy_barplot, fig.height=6, fig.width=10, fig.fullwidth=TRUE}
 genome_counts_filt %>%
   mutate(across(-genome, ~ . / sum(.))) %>%
@@ -31,9 +22,9 @@ genome_counts_filt %>%
   geom_bar(stat = "identity", colour = "white", linewidth = 0.1) + 
   scale_fill_manual(values = phylum_colors) +
   guides(fill = guide_legend(ncol = 1)) +
-  theme(axis.text.x = element_text(size = 12, angle = 45, hjust = 1), 
-        axis.text.y = element_text(size = 20),
-        axis.title.x = element_text(size = 12, ),
+  theme(axis.text.x = element_text(size = 12), 
+        axis.text.y = element_text(size = 12),
+        axis.title.x = element_text(size = 14),
         panel.background = element_blank(), 
         axis.line = element_line(linewidth = 0.5, linetype = "solid", colour = "black"),
         legend.text = element_text(size = 12),
@@ -83,40 +74,74 @@ genome_metadata %>%
 
 ## Exercises:
 
-### 1) How many species are represented in your MAG catalogue?
+**1) How many species are represented in your MAG catalogue?**
 ```{r}
 
 ```
 
 
-### 2) How many families within the class Clostridia are represented in your MAG catalogue?
+**2) How many families within the class Clostridia are represented in your MAG catalogue?**
 ```{r}
 
 ```
 
 
-### 3) What are the names of the species identified within the class Clostridia?
+**3) What are the names of the species identified within the class Clostridia?**
 ```{r}
 
 ```
 
 
-### 4) Identify the phyla that are statistically different between groups.
+**4) Identify phyla that differ significantly in relative abundance between groups.**
 
-    Use the draft code provided and make sure to:
-     i) join the sample_metadata to your abundance table
-     ii) specify the appropriate grouping variable from the sample metadata when performing the Wilcoxon test.
-     iii) filter the results to retain only phyla that are statistically significant.
-     Note: This can only be completed once you have the sample metadata.
-   
-```{r phylum_statistics, warning=FALSE, comments="", message=FALSE, eval=FALSE}
+Use the draft code provided and make sure to:
+
+i) Read the sample metadata.
+
+ii) Join the sample metadata (sample_metadata) with your phylum-level relative abundance table.
+
+iii) Determine whether the Wilcoxon rank-sum test or the Kruskal–Wallis test is appropriate for your study design.
+
+iv) Specify the appropriate grouping variable from the sample metadata when performing the statistical test.
+
+v) Adjust the p-values for multiple testing, which is important when testing multiple phyla simultaneously.
+
+vi) Filter the results to retain only phyla with statistically significant differences in relative abundance between groups.
+
+
+```{r phylum_statistics1, warning=FALSE, comments="", message=FALSE, eval=FALSE}
+# Read sample metadata
+
 phylum_summary %>% 
   left_join(., sample_metadata, by="sample") %>%
   select(-sample) %>% 
   group_by(trait) %>%
   summarise(p_value = wilcox.test(relabun ~ X)$p.value) %>% #X needs to be defined
   mutate(p_adjust=p.adjust(p_value, method="BH")) 
-# filter the results to retain only phyla that are statistically significant
+# add a line here where you filter retain only phyla that are statistically significant
 ```
 
+```{r phylum_statistics2, warning=FALSE, comments="", message=FALSE, eval=FALSE}
+# Read sample metadata
+
+phylum_summary %>% 
+  left_join(., sample_metadata, by="sample") %>%
+  select(-sample) %>% 
+  group_by(trait) %>%
+  summarise(p_value = kruskal.test(relabun ~ X)$p.value) %>% #X needs to be defined
+  mutate(p_adjust=p.adjust(p_value, method="BH")) 
+# add a line here where you filter retain only phyla that are statistically significant
+```
+
+**5) In the stacked bar plot, the sample names overlap. Can you modify the x-axis labels to make all sample names clearly readable?**
+
+```{r}
+
+```
+
+**6) Can you use facet_grid() to group the samples in the stacked bar plot according to a relevant grouping variable from the sample metadata? This will help you visualise and compare the phylum-level relative abundance profiles across groups.**
+
+```{r}
+
+```
 

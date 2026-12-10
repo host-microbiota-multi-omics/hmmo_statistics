@@ -1,7 +1,6 @@
 # Functional capacity
 
-```{r load_data_annotations, comment="", message=FALSE, warning=FALSE}
-load("resources/YOURDATA.Rdata")
+```{r load_lib_annotations, comment="", message=FALSE, warning=FALSE}
 library(distillR)
 library(tidyverse)
 library(ggtree)
@@ -12,9 +11,12 @@ library(tinytable)
 library(Rtsne)
 ```
 
+```{r load_data_annotations, comment="", message=FALSE, warning=FALSE}
+load("FOLDER/MY_DATA.Rdata")
+```
+
 ```{r annotations, comment="", message=FALSE, warning=FALSE}
-genome_annotations <- read_tsv("resources/kegg_merged.tsv")
-genome_gifts_raw <- distill(genome_annotations,GIFT_db,genomecol=1,annotcol=c(3), verbosity=F)
+genome_gifts <- distill(genome_annotations,GIFT_db,genomecol=1,annotcol=c(3), verbosity=TRUE)
 genome_gifts <- genome_gifts[, colSums(genome_gifts != 0) > 0]
 ```
 
@@ -57,10 +59,9 @@ function_tree <- function_tree + new_scale_fill()
 function_tree <- function_tree +
             geom_fruit(data=genome_metadata,
             geom=geom_bar,
-            grid.params=list(axis="x", text.size=2, nbreak = 1),
             axis.params=list(vline=TRUE),
             mapping = aes(x=length, y=genome, fill=completeness),
-                 offset = 3.8,
+                 offset = 3.9,
                  orientation="y",
                  stat="identity") +
             scale_fill_gradient(low = "#cf8888", high = "#a2cc87") +
@@ -71,7 +72,7 @@ function_tree
 
 ## Functional ordination
 
-```{r function_ordination, comment="", message=FALSE, warning=FALSE, fig.height=8, fig.width=14, fig.fullwidth=TRUE}
+```{r function_ordination, comment="", message=FALSE, warning=FALSE, fig.height=6, fig.width=8, fig.fullwidth=TRUE}
 # Generate the tSNE ordination
 tSNE_function <- Rtsne(X=function_table, dims = 2, check_duplicates = FALSE, perplexity = 5)
 
@@ -126,6 +127,7 @@ GIFTs_elements_community %>%
         labs(y="Traits",x="Samples",fill="GIFT")
 ```
 
+## Metabolic Capacity Index (MCI)
 ```{r gitfs_functional_wild_mci, comment="", message=FALSE, warning=FALSE, message=FALSE, warning=FALSE}
 GIFTs_elements_community %>%
   rowMeans() %>%
@@ -142,4 +144,100 @@ MCI <- GIFTs_elements_community %>%
 shapiro.test(MCI$value)
 wilcox.test(value ~ YOURVARIABLE, data=MCI)
 t.test(value ~ YOURVARIABLE, data=MCI)
+kruskal.test(value ~ YOURVARIABLE, data=MCI)
 ```
+
+## Functional diversity
+```{r}
+dist <- genome_gifts %>%
+  to.elements(., GIFT_db) %>%
+  traits2dist(., method = "gower")
+
+beta_q1f <- genome_counts_filt %>%
+  column_to_rownames(., "genome") %>%
+  filter(rowSums(. != 0, na.rm = TRUE) > 0) %>%
+  select_if(~!all(. == 0)) %>%
+  hillpair(., q = 1, dist = dist)
+```
+
+```{r beta_plot, comment="", message=FALSE, warning=FALSE, fig.height=5, fig.width=10, fig.fullwidth=TRUE}
+beta_q1f$q1S %>%
+  vegan::metaMDS(., trymax = 500, k = 2, verbosity = FALSE, trace=FALSE) %>%
+  vegan::scores() %>%
+  as_tibble(., rownames = "sample") %>%
+  mutate(x_cen = mean(NMDS1, na.rm = TRUE)) %>%
+  mutate(y_cen = mean(NMDS2, na.rm = TRUE)) %>%
+  ungroup() %>%
+  ggplot(aes(x = NMDS1, y = NMDS2, color=VARIABLE)) +
+    geom_point(size = 4) +
+    theme_classic() +
+    theme(
+      axis.text.x = element_text(size = 12),
+      axis.text.y = element_text(size = 12),
+      axis.title = element_text(size = 14, face = "bold"),
+      axis.text = element_text(face = "bold", size = 18),
+      panel.background = element_blank(),
+      axis.line = element_line(size = 0.5, linetype = "solid", colour = "black"),
+      legend.text = element_text(size = 10),
+      legend.title = element_text(size = 12),
+      legend.position = "right", legend.box = "vertical"
+    )
+```
+
+### PCoA
+
+```{r}
+pcoa_res <- ape::pcoa(beta_q1f$q1S, correction = "cailliez")
+
+pcoa_df <- data.frame(pcoa_res$vectors) %>%
+  rownames_to_column("sample") %>%
+  left_join(sample_metadata, by = "sample")
+
+var_exp <- pcoa_res$values$Rel_corr_eig * 100
+
+centroids <- pcoa_df %>%
+  group_by(species_id) %>%
+  summarise(
+    Axis.1 = mean(Axis.1),
+    Axis.2 = mean(Axis.2),
+    .groups = "drop"
+  )
+```
+```{r pcoa_neutral_dogtype, comment="", message=FALSE, warning=FALSE, fig.height=7, fig.width=10, fig.fullwidth=TRUE}
+ggplot(pcoa_df, aes(Axis.1, Axis.2, color = species_id)) +
+  geom_point(size = 3, alpha = 0.7) +
+  stat_ellipse(level = 0.95, linewidth = 1) +
+  geom_point(data = centroids,
+             aes(Axis.1, Axis.2, fill = species_id),
+             color = "black",
+             shape = 21,
+             size = 6,
+             show.legend = FALSE) +
+  labs(
+    x = paste0("PCoA1 (", round(var_exp[1], 1), "%)"),
+    y = paste0("PCoA2 (", round(var_exp[2], 1), "%)")
+  ) +
+  theme_classic(base_size = 14)
+```
+
+
+## Exercises:
+
+**1) Modify the beta-diversity plot to color samples according to a relevant grouping variable from the sample metadata, rather than by individual sample identity.**
+
+```{r}
+
+```
+
+**2) Change the colors of the groups in the NMDS plot.**
+
+```{r}
+
+```
+
+**3) Connect samples to their group centroids using line segments in the NMDS plot (NMDS spider plot).**
+
+```{r}
+
+```
+

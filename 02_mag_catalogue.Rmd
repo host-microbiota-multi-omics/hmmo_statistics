@@ -10,10 +10,10 @@ library(ggtreeExtra)
 library(tinytable)
 ```
 
-## Load the data and filter
+## Load the data
 
 ```{r load_data_catalogue, comment="", message=FALSE, warning=FALSE}
-load("resources/metagenomics.Rdata")
+load("FOLDER/MY_DATA.Rdata")
 ```
 
 ```{r filter_cat_data, comment="", message=FALSE, warning=FALSE}
@@ -23,7 +23,7 @@ genome_counts_filt <- genome_counts_filt %>%
 
 genome_metadata <- genome_metadata %>% 
   filter(genome %in% genome_counts_filt$genome) %>%
-   mutate(length_mb = round(length / 1e6, 2)) %>%
+  mutate(length_mb = round(length / 1e6, 2)) %>%
   select(-length)
 ```
 
@@ -83,6 +83,7 @@ circular_tree <- circular_tree +
 #Plot circular tree
 tree <- circular_tree %>% open_tree(30) %>% rotate_tree(90)
 
+tree
 ```
 
 ## Overview
@@ -101,14 +102,6 @@ tax_mag %>%
 ```
 
 ### MAG size (MB)
-
-**Histogram: Genome size and Number of MAGs**
-```{r}
-ggplot(genome_metadata, aes(length_mb)) +
-  geom_histogram(bins = 30) +
-  theme_classic() +
-  labs(x = "Genome size (Mb)", y = "Number of MAGs")
-```
 
 **MAGs arrange by size (MB)**
 
@@ -161,27 +154,39 @@ plot <- genome_metadata %>%
 plot
 ```
 
-# Exercises: 
+## Exercises: 
 
-### 1) What is the maximum size of MAG (MB)? To which species does it belong?
+**1) How many MAGs do you have in your study? List the name of the genomes**
 ```{r}
 
 ```
 
 
-### 2) What are the average contamination and completeness values across all MAGs?
+**2) What is the maximum size of MAG (MB)? To which species does it belong?**
 ```{r}
 
 ```
 
 
-### 3) What is the MAG with the highest contamination?
+**3) What are the average contamination and completeness values across all MAGs?**
 ```{r}
 
 ```
 
 
-### 4) What is the MAG with the lowest completeness?
+**4) What is the MAG with the highest contamination?**
+```{r}
+
+```
+
+
+**5) What is the MAG with the lowest completeness?**
+```{r}
+
+```
+
+
+**6) How can you save the tree and the plot you generated as PNG files in a new folder named "Figures"?**
 ```{r}
 
 ```

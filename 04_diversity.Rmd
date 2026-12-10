@@ -4,24 +4,15 @@
 ```{r composition_libraries, comment="", message=FALSE, warning=FALSE}
 library(tidyverse)
 library(tinytable)
-library(hilldiv2)
+library(hilldiv3)
 library(ggrepel)
 library(vegan)
 ```
 
-## Load and filter the data
+## Load the data
 
 ```{r load_data, comment="", message=FALSE, warning=FALSE}
-load("resources/metagenomics.Rdata")
-```
-
-```{r filter_data, comment="", message=FALSE, warning=FALSE}
-genome_counts_filt <- genome_counts_filt %>%
-  select_if(~ !is.numeric(.) || sum(.) != 0) %>%
-  filter(rowSums(across(where(is.numeric)))!=0)
-
-genome_metadata <- genome_metadata %>% 
-  filter(genome %in% genome_counts_filt$genome)
+load("FOLDER/MY_DATA.Rdata")
 ```
 
 ## Alpha diversity
@@ -31,30 +22,21 @@ genome_metadata <- genome_metadata %>%
 ```{r alpha, comment="", message=FALSE, warning=FALSE}
 richness <- genome_counts_filt %>%
   column_to_rownames(var = "genome") %>%
-  dplyr::select(where(~ !all(. == 0))) %>%
-  hilldiv(., q = 0) %>%
-  t() %>%
-  as.data.frame() %>%
-  dplyr::rename(richness = 1) %>%
-  rownames_to_column(var = "sample")
+  hilldiv(., q = 0)%>%
+  rename(richness=value)%>% 
+  select(-any_of(c("q","type")))
 
 neutral <- genome_counts_filt %>%
   column_to_rownames(var = "genome") %>%
-  dplyr::select(where(~ !all(. == 0))) %>%
-  hilldiv(., q = 1) %>%
-  t() %>%
-  as.data.frame() %>%
-  dplyr::rename(neutral = 1) %>%
-  rownames_to_column(var = "sample")
+  hilldiv(., q = 1)%>%
+  rename(neutral=value)%>% 
+  select(-any_of(c("q","type")))
 
 phylogenetic <- genome_counts_filt %>%
   column_to_rownames(var = "genome") %>%
-  dplyr::select(where(~ !all(. == 0))) %>%
-  hilldiv(., q = 1, tree = genome_tree) %>%
-  t() %>%
-  as.data.frame() %>%
-  dplyr::rename(phylogenetic = 1) %>%
-  rownames_to_column(var = "sample")
+  hilldiv(., q = 1, tree = genome_tree, type= "phylogenetic") %>%
+  rename(phylogenetic=value)%>% 
+  select(-any_of(c("q","type")))
 ```
 
 **Merge all metrics**
@@ -99,7 +81,7 @@ beta_q1p <- genome_counts_filt %>%
 
 **Plot richness metric**
 ```{r beta_plot, comment="", message=FALSE, warning=FALSE, fig.height=5, fig.width=10, fig.fullwidth=TRUE}
-beta_q0n$S %>%
+beta_q0n$q0S %>%
   vegan::metaMDS(., trymax = 500, k = 2, verbosity = FALSE, trace=FALSE) %>%
   vegan::scores() %>%
   as_tibble(., rownames = "sample") %>%
@@ -122,47 +104,26 @@ beta_q0n$S %>%
     )
 ```
 
-**Permanova**
-
-```{r meta_row, comment="", message=FALSE, warning=FALSE}
-sample_metadata_row <- column_to_rownames(sample_metadata, "sample") 
-```
-
-***Richness***
-```{r permanova_q0, comment="", message=FALSE, warning=FALSE}
-betadisper(beta_q0n$S, sample_metadata$VARIABLE) %>% permutest(., pairwise = TRUE) 
-
-adonis2(beta_q0n$S ~ VARIABLE,
-  data = sample_metadata %>% arrange(match(sample, labels(beta_q0n$S))),
-  permutations = 999, by="terms"
-) %>%
-  broom::tidy() %>%
-  tt()
-```
-
-```{r permanova_q0_random, comment="", message=FALSE, warning=FALSE}
-adonis2(beta_q0n$S ~ VARIABLE,
-  data = infected_metadata %>% arrange(match(sample, labels(beta_q1n$S))),
-  permutations = 999, by="terms", strata = sample_metadata$RANDOMEFFECT) %>%
-  broom::tidy() %>%
-  tt()
-```
-
 
 ## Exercise:
 
-**1) Modify the alpha-diversity plot code to group samples according to your study design. To do this, you will need:**
+**1) Modify the alpha-diversity plot to group samples according to your study design. Use the draft code provided and make sure to:**
 
-    i) Join the sample metadata to the alpha_div table.
-    ii) Group the samples by the variable of interest in ggplot.
-    iii) Display the diversity values faceted by diversity metric using facet_wrap().
-    Note: This can only be completed once you have the sample metadata.
+i) Join the sample metadata with the alpha-diversity table (alpha_div).
 
-```{r alpha_plot_color, comment="", message=FALSE, warning=FALSE, fig.height=5, fig.width=10, fig.fullwidth=TRUE, eval=FALSE}
+ii) Specify the appropriate grouping variable from the sample metadata on the x-axis in ggplot().
+
+iii) Use facet_wrap() to display each alpha-diversity metric in a separate panel. Since the diversity metrics may have different ranges, consider using scales = "free_y" within facet_wrap() to improve visualisation.
+
+iv) Ensure that the resulting plot allows for a clear comparison of alpha-diversity values between groups.
+
+
+```{r}
 alpha_div %>%
   pivot_longer(-sample, names_to = "metric", values_to = "value") %>%
   mutate(metric=factor(metric,levels=c("richness","neutral","phylogenetic"))) %>%
-  ggplot(aes(y = value, x = metric, fill = metric)) +
+  #join sample metadata
+  ggplot(aes(y = value, x = GROUPING_NAME, fill = metric)) +
   geom_boxplot(outlier.shape = NA) +
   geom_jitter(alpha = 0.5) +
   theme_classic() +
@@ -173,12 +134,12 @@ alpha_div %>%
   )
 ```
 
-**2) Create beta-diversity plots using the remaining metrics (neutral and phylogenetic).**
+**2) Generate beta-diversity plots using the remaining diversity metrics (neutral and phylogenetic).**
 ```{r}
 
 ```
 
-**3) Color the beta diversity plots according to the groups defined in the sample metadata rather than by individual samples.**
+**3) Modify the beta-diversity plots to color samples according to a relevant grouping variable from the sample metadata, rather than by individual sample identity.**
 
     Note: This can only be completed once you have the sample metadata.
 
@@ -186,3 +147,41 @@ alpha_div %>%
 
 ```
 
+
+**4) Perform PERMANOVA to assess whether microbial community composition differs significantly between groups according to your study design. Use the draft code provided and make sure to:**
+
+i) Arrange the sample metadata to match the sample order in the beta-diversity distance matrix.
+
+ii) Identify the appropriate grouping variable from the sample metadata.
+
+iii) Test for homogeneity of multivariate dispersion using betadisper() and permutest().
+
+iv) Perform PERMANOVA using adonis2() with 999 permutations.
+
+v) Repeat the analysis for all three diversity metrics (richness, neutral, and phylogenetic).
+
+vi) Interpret the results, considering both the p-values and the proportion of variation explained by the grouping variable (R²).
+
+Note: Make sure that the required R packages are installed and loaded before performing the analysis.
+
+```{r}
+# Arrange sample metadata to match the distance matrix
+sample_metadata_ordered <- sample_metadata %>%
+  filter(sample %in% labels(beta_q0n$q0S)) %>%
+  arrange(match(sample, labels(beta_q0n$q0S)))
+
+# Check that the samples and their order are identical
+stopifnot(identical(sample_metadata_ordered$sample,
+                    labels(beta_q0n$q0S)))
+
+# Test for homogeneity of multivariate dispersion
+betadisper(beta_q0n$q0S, sample_metadata_ordered$VARIABLE) %>%
+  permutest(permutations = 999, pairwise = TRUE)
+
+# Perform PERMANOVA
+adonis2(beta_q0n$q0S ~ VARIABLE,
+        data = sample_metadata_ordered,
+        permutations = 999) %>%
+  broom::tidy() %>%
+  tt()
+```
