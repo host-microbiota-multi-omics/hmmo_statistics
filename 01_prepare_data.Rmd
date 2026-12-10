@@ -135,7 +135,7 @@ save(
 
 ```
 
-**3) Save the new colors in "metagenomics.Rdata"**
+**3) Save the new colors in "FOLDER/MY_DATA.Rdata"**
 
 ```{r}
 

@@ -64,7 +64,7 @@ genome_metadata %>%
 **Number of family phyla**
 ```{r family, comment="", message=FALSE, warning=FALSE}
 genome_metadata %>% 
-  dplyr::select(species) %>%
+  dplyr::select(family) %>%
   unique() %>%
   pull() %>%
   length()%>% 
@@ -115,7 +115,7 @@ vi) Filter the results to retain only phyla with statistically significant diffe
 phylum_summary %>% 
   left_join(., sample_metadata, by="sample") %>%
   select(-sample) %>% 
-  group_by(trait) %>%
+  group_by(X) %>% # define it
   summarise(p_value = wilcox.test(relabun ~ X)$p.value) %>% #X needs to be defined
   mutate(p_adjust=p.adjust(p_value, method="BH")) 
 # add a line here where you filter retain only phyla that are statistically significant
@@ -127,7 +127,7 @@ phylum_summary %>%
 phylum_summary %>% 
   left_join(., sample_metadata, by="sample") %>%
   select(-sample) %>% 
-  group_by(trait) %>%
+  group_by(X) %>% # define it
   summarise(p_value = kruskal.test(relabun ~ X)$p.value) %>% #X needs to be defined
   mutate(p_adjust=p.adjust(p_value, method="BH")) 
 # add a line here where you filter retain only phyla that are statistically significant

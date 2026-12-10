@@ -1,26 +1,62 @@
----
-title: "R basics for the data preparation script"
-author: "HMMO statistics"
-output: html_document
----
-
 # Introduction
 
 - Run each chunk with the green arrow (or `Ctrl/Cmd + Shift + Enter`).
 - Look at the output below the chunk and compare it with the code.
 - Change a number or a name and run it again. Breaking things is the best way to learn.
 
-**Packages**
+## Install or load the R packages
+
+### Install
+
+```{r install_packages, eval=FALSE}
+# Packages from CRAN
+install.packages(c(
+  "tidyverse",
+  "ape",
+  "phytools",
+  "ggnewscale",
+  "tinytable",
+  "hilldiv3",
+  "ggrepel",
+  "vegan",
+  "Rtsne",
+  "broom",
+  "rmarkdown",
+  "remotes"
+))
+
+# Packages from Bioconductor
+if (!requireNamespace("BiocManager", quietly = TRUE)) {
+  install.packages("BiocManager")
+}
+
+BiocManager::install(c("phyloseq", "ggtree", "ggtreeExtra"))
+
+# distillR from GitHub
+remotes::install_github("alberdilab/distillR")
+```
+
+#### Where do R packages come from?
+R packages are collections of functions and data created by the R community. The packages used in this course come from three sources:
+
+**CRAN** is the main repository for R packages. It contains packages for a wide range of tasks, including data manipulation, statistics and visualisation. Use install.packages() to install packages from CRAN.
+
+**Bioconductor** is a collection of packages focused on biological data analysis. Use BiocManager::install() to install its packages. BiocManager selects a Bioconductor release compatible with your version of R.
+
+**GitHub** is a platform where developers store and share code. Some packages are distributed through GitHub, including packages that are still being developed or are not available through CRAN or Bioconductor. Here, we use remotes::install_github() to install distillR.
+
+
+### Load
+
+You normally install each package only once on your computer. Each time you start a new R session, use **library()** to load the packages needed for your analysis.
+
 ```{r setup, warning=FALSE, message=FALSE}
 library(tidyverse)
 library(phyloseq)
 library(ape)
 ```
 
-> If a package is missing, install it once with `install.packages("tidyverse")` and `install.packages("phyloseq")`.
-
-
-**Built-in functions, no additional packages are needed for these:**
+### Built-in functions, no additional packages are needed for these:
 ```{r}
 getwd() # Get current working directory
 list.files() # List files and folders
@@ -28,6 +64,7 @@ dir.create("my_folder") # Create a folder
 file.remove("my_folder") # Delete a folder
 file.rename("old", "new")	# Rename a folder
 ```
+
 
 # 1. R as a calculator and objects
 
@@ -48,7 +85,6 @@ min_coverage
 readlength * 2
 ```
 
----
 
 # 2. Vectors: several values in one object
 
@@ -77,7 +113,7 @@ sum(genome_length)       # total
 genome_length[2]         # the second element
 genome_length > 2500000  # TRUE/FALSE for each element
 ```
----
+
 
 # 3. Data frames and tibbles: tables
 
@@ -108,7 +144,6 @@ colnames(genome_info) # name of the columns
 genome_info$genome    # get one column
 ```
 
----
 
 # 4. Reading files
 
@@ -141,7 +176,6 @@ S3,crow,Spain"),
 sample_metadata
 ```
 
----
 
 # 5. The pipe `%>%`: chain operations
 
@@ -165,7 +199,6 @@ genome_info %>%
 
 "Take `genome_info`, **and then** select two columns, **and then** sort by length (largest first)."
 
----
 
 # 6. The main table verbs
 
@@ -217,8 +250,6 @@ genome_info %>% arrange(desc(completeness))  # descending
 ```
 
 
----
-
 # 7. Working with text (`stringr`)
 
 Genome names and taxonomy are text. The `str_*` functions modify text.
@@ -235,7 +266,6 @@ The second argument is a **pattern** (a regular expression):
 - `$` means "at the end of the text".
 - `.__` means "any character followed by two underscores", which matches `d__`, `p__`, `c__` and so on.
 
----
 
 # 8. Splitting a column: `separate()`
 
@@ -267,7 +297,6 @@ genome_taxonomy
 
 One text column became seven columns, one per taxonomic rank.
 
----
 
 # 9. Joining tables: `inner_join()`
 
@@ -292,7 +321,6 @@ genome_metadata
 
 If the names differ (`g1.fa` vs `g1`), nothing matches. That's why the cleaning step comes first.
 
----
 
 # 10. Count tables: genomes in rows, samples in columns
 
@@ -322,7 +350,6 @@ basehits <- tibble(
 basehits
 ```
 
----
 
 # 11. Row order matters
 
@@ -358,7 +385,6 @@ identical(basehits$genome, fixed$genome)
 
 > **Good habit:** after reordering, always check with `identical()`.
 
----
 
 # 12. Applying an operation to many columns: `across()`
 
@@ -378,7 +404,6 @@ genome_coverage
 
 Each sample column was divided by the genome lengths. For example, `g1` in `S1`: 1,900,000 / 2,000,000 = 0.95, which means 95% of the genome is covered.
 
----
 
 # 13. Conditions with `ifelse()`: filtering by coverage
 
@@ -419,13 +444,13 @@ read_counts_filt %>%
   select(where(is.numeric)) %>%
   summarise(total_zeros = sum(. == 0, na.rm = TRUE))
 ```
+
 O values per sample
 ```{r}
 read_counts_filt %>%
   summarise(across(-genome, ~ sum(.x == 0, na.rm = TRUE)))
 ```
 
----
 
 # 14. From reads to genome counts
 
@@ -442,7 +467,6 @@ genome_counts_filt
 
 The values are now comparable between genomes: roughly "how many copies of this genome are in the sample".
 
----
 
 # 15. Phylogenetic trees
 
@@ -468,7 +492,6 @@ genome_tree$tip.label
 plot(genome_tree)
 ```
 
----
 
 # 16. Named vectors: the colour scheme
 
@@ -511,7 +534,6 @@ In `ggplot()` you build a plot in layers joined with `+`:
 - `scale_fill_manual()` sets our colours.
 - `theme_minimal()` cleans the look.
 
----
 
 # 17. Saving and loading objects
 

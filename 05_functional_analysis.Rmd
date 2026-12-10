@@ -16,7 +16,7 @@ load("FOLDER/MY_DATA.Rdata")
 ```
 
 ```{r annotations, comment="", message=FALSE, warning=FALSE}
-genome_gifts <- distill(genome_annotations,GIFT_db,genomecol=1,annotcol=c(3), verbosity=TRUE)
+genome_gifts <- distill(gene_annotations,GIFT_db,genomecol=1,annotcol=c(3), verbosity=TRUE)
 genome_gifts <- genome_gifts[, colSums(genome_gifts != 0) > 0]
 ```
 

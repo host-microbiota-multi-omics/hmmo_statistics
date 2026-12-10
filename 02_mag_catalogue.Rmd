@@ -60,25 +60,25 @@ circular_tree <- circular_tree +
     orientation="y",
     stat="identity") +
   labs(fill = "Genome quality")
-
-# Add genome-size ring
-circular_tree <-  circular_tree +
-        new_scale_fill() +
-        scale_fill_manual(values = "#cccccc") +
-        geom_fruit(
-             data=genome_metadata,
-             geom=geom_bar,
-             mapping = aes(x=length_mb, y=genome),
-                 offset = 0.05,
-                 orientation="y",
-         stat="identity")
+# 
+# # Add genome-size ring
+# circular_tree <-  circular_tree +
+#         new_scale_fill() +
+#         scale_fill_manual(values = "#cccccc") +
+#         geom_fruit(
+#              data=genome_metadata,
+#              geom=geom_bar,
+#              mapping = aes(x=length_mb, y=genome),
+#                  offset = 0.05,
+#                  orientation="y",
+#          stat="identity")
 
 # Add text
 circular_tree <- circular_tree + 
   new_scale_fill() +
   annotate('text', x=2.5, y=0, label='Phylum', family='sans', size=4, hjust = 0.5) +
-  annotate('text', x=2.8, y=0, label='Genome quality', family='sans', size=4, hjust = 0.35)+
-  annotate('text', x=3.1, y=0, label='Genome size', family='sans', size=4, hjust = 0.5)
+  annotate('text', x=2.8, y=0, label='Genome quality', family='sans', size=4, hjust = 0.35)
+  #annotate('text', x=3.1, y=0, label='Genome size', family='sans', size=4, hjust = 0.5)
 
 #Plot circular tree
 tree <- circular_tree %>% open_tree(30) %>% rotate_tree(90)
