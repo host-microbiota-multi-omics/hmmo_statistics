@@ -13,23 +13,29 @@ Find more information about the installation here: https://rstudio-education.git
 The analysis workflow is organised into the following steps:
 
 **00_Basics.Rmd**
+
   Short refresher of the basic R concepts and functions used in the following
   scripts (objects, vectors, tables, the pipe `%>%`, `dplyr` verbs, text
   handling, joins, `across()`, trees and saving data).
 
 **01_prepare_data.Rmd**
+
   Data import, preprocessing, and generation of working objects.
   
 **02_mag_catalogue.Rmd**
+
   Description and exploration of the MAG (metagenome-assembled genome) catalogue.
   
 **03_community_composition.Rmd**
+
   Analysis of community composition across samples and groups.
 
 **04_diversity.Rmd**
+
   Calculation and visualisation of alpha and beta diversity metrics.
 
 **05_functional_analysis.Rmd**
+
   Functional profiling of the MAGs. Gene annotations are distilled into
   functional traits (GIFTs) with `distillR`, and used to build a functional
   overview of the catalogue (tree and heatmap), a functional ordination (tSNE),
